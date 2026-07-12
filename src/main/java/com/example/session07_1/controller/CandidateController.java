@@ -1,4 +1,5 @@
 package com.example.session07_1.controller;
+import com.example.session07_1.response.ApiResponse;
 
 import com.example.session07_1.dto.CandidateCreateDTO;
 import com.example.session07_1.entity.Candidate;
@@ -17,7 +18,15 @@ public class CandidateController {
     }
 
     @PostMapping
-    public Candidate create(@Valid @RequestBody CandidateCreateDTO dto) {
-        return candidateService.create(dto);
+    public ApiResponse<Candidate> create(
+            @Valid @RequestBody CandidateCreateDTO dto) {
+
+        Candidate candidate = candidateService.create(dto);
+
+        return new ApiResponse<>(
+                "SUCCESS",
+                "Candidate created successfully",
+                candidate
+        );
     }
 }
